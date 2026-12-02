@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book a table — Less Rush</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header id="navbar"></header>
+
+  <main class="container" id="page">
+    <div class="skeleton" style="min-height:260px"></div>
+  </main>
+
+  <template id="pageTemplate">
+    <a href="/" class="back-link">← All restaurants</a>
+    <div class="detail-head">
+      <div>
+        <h1 id="rName"></h1>
+        <p class="muted" id="rAddress"></p>
+        <p class="muted small" id="rPhone"></p>
+      </div>
+      <div>
+        <span class="pill pill-brand" id="rAdvance"></span>
+        <span class="pill pill-gray">bKash &amp; Nagad accepted</span>
+      </div>
+    </div>
+    <div class="slot-list" id="allSlots"></div>
+    <button type="button" class="btn btn-primary btn-lg" id="openBooking" style="margin-top:20px">Book a Table</button>
+
+    <form id="bookingForm" class="layout-2col" style="margin-top:24px" novalidate>
+      <div>
+        <div class="card hidden" id="bookingCard">
+          <h2>Your booking</h2>
+          <div class="form-grid">
+            <div>
+              <label for="date">Booking date</label>
+              <input id="date" type="date" class="input" required />
+            </div>
+            <div>
+              <label for="guests">Number of guests</label>
+              <input id="guests" type="number" class="input" min="1" max="50" value="2" required />
+            </div>
+            <div class="full">
+              <span class="label">Arrival time slot</span>
+              <div class="slot-list" id="slotPicker"></div>
+            </div>
+            <div>
+              <label for="name">Your name</label>
+              <input id="name" class="input" maxlength="80" autocomplete="name" required />
+            </div>
+            <div>
+              <label for="phone">Mobile number</label>
+              <input id="phone" class="input" inputmode="numeric" placeholder="01XXXXXXXXX" maxlength="11" autocomplete="tel" required />
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Menu <span class="muted small" style="font-weight:400">— choose your pre-order</span></h2>
+          <div id="menu"></div>
+        </div>
+      </div>
+
+      <aside class="sticky">
+        <div class="card">
+          <div id="bill"></div>
+          <div id="formError"></div>
+          <button type="submit" class="btn btn-primary btn-lg btn-block hidden" id="submitBtn" style="margin-top:14px">Pay Bill</button>
+          <button type="button" class="btn btn-primary btn-block" id="openBooking2" style="margin-top:14px">Book a Table</button>
+        </div>
+      </aside>
+    </form>
+  </template>
+
+  <script type="module" src="/js/restaurant.js"></script>
+</body>
+</html>

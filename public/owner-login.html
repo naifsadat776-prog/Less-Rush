@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Owner login — Less Rush</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header id="navbar"></header>
+  <main class="container">
+    <div class="card login-box">
+      <h1 style="font-size:1.5rem;font-weight:800">Restaurant owner login</h1>
+      <p class="muted small" style="margin-top:4px">See your tokens, arrivals and pre-orders.</p>
+      <form id="loginForm" style="margin-top:22px;display:grid;gap:16px" novalidate>
+        <div>
+          <label for="username">Username</label>
+          <input id="username" class="input" autocomplete="username" required />
+        </div>
+        <div>
+          <label for="password">Password</label>
+          <input id="password" type="password" class="input" autocomplete="current-password" required />
+        </div>
+        <div id="error"></div>
+        <button type="submit" class="btn btn-primary btn-lg btn-block" id="loginBtn">Sign in</button>
+      </form>
+    </div>
+  </main>
+  <script type="module" src="/js/owner-login.js"></script>
+</body>
+</html>

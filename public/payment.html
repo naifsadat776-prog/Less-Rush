@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pay advance — Less Rush</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header id="navbar"></header>
+
+  <main class="container" id="page">
+    <div class="skeleton" style="min-height:260px"></div>
+  </main>
+
+  <template id="pageTemplate">
+    <div class="layout-2col">
+      <div>
+        <h1 style="font-size:1.6rem;font-weight:800">Pay advance</h1>
+        <p class="muted" id="bookingInfo" style="margin:4px 0 20px"></p>
+
+        <div class="card">
+          <h2>1. Choose payment method</h2>
+          <div class="provider-grid">
+            <button type="button" class="provider-btn" data-provider="BKASH"><span class="provider-logo">b</span>bKash</button>
+            <button type="button" class="provider-btn" data-provider="NAGAD"><span class="provider-logo">N</span>Nagad</button>
+          </div>
+        </div>
+
+        <div class="card hidden" id="payCard">
+          <h2>2. Send money</h2>
+          <ol class="steps">
+            <li>Open your <b id="provName"></b> app and choose <b>Send Money</b>.</li>
+            <li>Send to: <span class="merchant mono" id="merchantNo"></span> <button type="button" class="link-btn" id="copyBtn">Copy</button></li>
+            <li>Amount: <b style="font-size:1.15rem" id="payAmount"></b> (or more)</li>
+            <li>Copy the <b>Transaction ID (TrxID)</b> from the confirmation SMS.</li>
+          </ol>
+
+          <form id="txnForm" style="margin-top:22px" novalidate>
+            <h2>3. Enter Transaction ID</h2>
+            <label for="txn" class="hidden">Transaction ID</label>
+            <input id="txn" class="input txn-input" placeholder="e.g. 9BK7XA2QPL" maxlength="20" autocomplete="off" required />
+            <div id="txnError"></div>
+            <button type="submit" class="btn btn-primary btn-lg btn-block" id="verifyBtn" style="margin-top:14px">Verify &amp; Confirm Booking</button>
+          </form>
+        </div>
+      </div>
+
+      <aside class="sticky">
+        <div class="card" id="bill"></div>
+      </aside>
+    </div>
+  </template>
+
+  <script type="module" src="/js/payment.js"></script>
+</body>
+</html>

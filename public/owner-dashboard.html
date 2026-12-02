@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Owner dashboard — Less Rush</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header id="navbar"></header>
+
+  <main class="container" style="display:grid;gap:20px">
+    <div class="row" style="align-items:flex-end;flex-wrap:wrap">
+      <div>
+        <p class="muted small" id="signedInAs"></p>
+        <h1 style="font-size:1.6rem;font-weight:800" id="title">Dashboard</h1>
+      </div>
+      <button type="button" class="btn btn-secondary" id="refreshBtn">↻ Refresh</button>
+    </div>
+
+    <div class="stats" id="stats"></div>
+
+    <div class="card filters">
+      <div>
+        <label for="fDate">Date</label>
+        <input id="fDate" type="date" class="input" />
+      </div>
+      <div>
+        <label for="fStatus">Status</label>
+        <select id="fStatus" class="input">
+          <option value="">All statuses</option>
+          <option value="CONFIRMED">Confirmed</option>
+          <option value="ARRIVED">Arrived</option>
+          <option value="COMPLETED">Completed</option>
+          <option value="CANCELLED">Cancelled</option>
+        </select>
+      </div>
+      <div class="grow">
+        <label for="fSearch">Search</label>
+        <input id="fSearch" class="input" placeholder="Token, name or phone" />
+      </div>
+      <button type="button" class="btn btn-secondary" id="todayBtn">Today</button>
+      <button type="button" class="btn btn-secondary" id="allBtn">All dates</button>
+    </div>
+
+    <div id="message"></div>
+    <div id="table"></div>
+  </main>
+
+  <div id="modalRoot"></div>
+
+  <script type="module" src="/js/owner-dashboard.js"></script>
+</body>
+</html>
